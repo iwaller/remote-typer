@@ -492,6 +492,8 @@ final class MainWindowController: NSObject, NSWindowDelegate, NSMenuDelegate, NS
         sentWithReturn = options.sendsReturn
         windowMovedWhileTyping = false
         popover.close()
+        // 交出键窗口，但不要 orderOut：唯一窗口被藏起时 App 会直接退出。
+        window.resignKey()
         let mode = RemoteInputMode(rawValue: remoteMode.selectedSegment) ?? .english
         let calibration = mode == .auto ? savedCalibration() : nil
         let remote = Typer.RemoteSetup(
