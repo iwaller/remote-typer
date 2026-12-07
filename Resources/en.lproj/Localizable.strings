@@ -145,3 +145,10 @@
 "Stop typing before updating." = "Stop typing before updating.";
 "Couldn't prepare to restart. The current app was kept. Try again later." = "Couldn't prepare to restart. The current app was kept. Try again later.";
 "The update was installed, but RemoteTyper couldn't restart. Quit and open it again. The previous version is kept in a temporary folder." = "The update was installed, but RemoteTyper couldn't restart. Quit and open it again. The previous version is kept in a temporary folder.";
+"Off" = "Off";
+"Left" = "Left";
+"Right" = "Right";
+"Top" = "Top";
+"Bottom" = "Bottom";
+"Attach beside the target window, or leave this window where you put it" = "Attach beside the target window, or leave this window where you put it";
+"The target window isn't available, so RemoteTyper is no longer attached." = "The target window isn't available, so RemoteTyper is no longer attached.";

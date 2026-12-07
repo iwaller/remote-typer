@@ -145,3 +145,10 @@
 "Stop typing before updating." = "请先停止发送再更新。";
 "Couldn't prepare to restart. The current app was kept. Try again later." = "无法准备重新打开，已保留当前 App，请稍后再试。";
 "The update was installed, but RemoteTyper couldn't restart. Quit and open it again. The previous version is kept in a temporary folder." = "更新已安装，但 RemoteTyper 无法自动重新打开，请退出后再打开。旧版本保留在临时文件夹中。";
+"Off" = "不贴边";
+"Left" = "左边";
+"Right" = "右边";
+"Top" = "上边";
+"Bottom" = "下边";
+"Attach beside the target window, or leave this window where you put it" = "贴到目标窗口旁边，或停在你自己摆的位置";
+"The target window isn't available, so RemoteTyper is no longer attached." = "目标窗口不在，已取消贴边。";

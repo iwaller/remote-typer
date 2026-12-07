@@ -67,7 +67,7 @@ enum TargetApp {
 
     /// 若鼠标已在目标窗口内则不动；否则移到窗口中央。只移动，不按下。
     private static func parkMouseInWindow(of pid: pid_t) {
-        guard let frame = WindowList.mainWindow(of: pid)?.frame else { return }
+        guard let frame = WindowList.sessionWindow(of: pid)?.frame else { return }
         let screenHeight = NSScreen.screens.map(\.frame.maxY).max() ?? 0
         let cocoa = NSEvent.mouseLocation
         let mouse = CGPoint(x: cocoa.x, y: screenHeight - cocoa.y)
