@@ -47,6 +47,15 @@ accident. In an editor (a SQL editor, Notepad++), Return only starts a new line.
 It also stops on its own if the target app loses focus, and it refuses to start
 if the text contains characters the current settings can't type, listing them.
 
+Use the dock control in the top row to pin RemoteTyper to the left, right, top or
+bottom of the remote desktop session window. While docked it follows that window and
+hides the chrome you don't need for typing; choose **Off** to put it back where it
+was. Docking remembers the edge and the thickness per target app; the length along
+the session window always matches the session. Settings can turn off the usual
+floating window when undocked, and optionally fill an empty draft from the
+clipboard when the remote session comes to the front. RemoteTyper never moves the
+mouse.
+
 ## Detecting the remote input method
 
 RemoteTyper can't ask the remote machine which input method is active, but it can

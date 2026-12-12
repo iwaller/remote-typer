@@ -22,6 +22,7 @@ final class SettingsViewController: NSViewController {
     override func loadView() {
         model.onTypingOptionsChange = { [weak host] in host?.typingOptionsDidChange() }
         model.onOpacityChange = { [weak host] in host?.setOpacity($0) }
+        model.onFloatingChange = { [weak host] in host?.applyUndockedWindowLevel() }
         let actions = SettingsActions(
             calibrate: { [weak self] in self?.calibrate() },
             calibrateManually: { [weak self] in self?.calibrate(manually: true) },
@@ -252,6 +253,7 @@ final class SettingsModel {
 
     @ObservationIgnored var onTypingOptionsChange: () -> Void = {}
     @ObservationIgnored var onOpacityChange: (Double) -> Void = { _ in }
+    @ObservationIgnored var onFloatingChange: () -> Void = {}
 
     var asciiMethod = Preferences.asciiMethod {
         didSet { Preferences.asciiMethod = asciiMethod; onTypingOptionsChange() }
@@ -267,6 +269,12 @@ final class SettingsModel {
     }
     var switchesMacInputSource = Preferences.switchesMacInputSource {
         didSet { Preferences.switchesMacInputSource = switchesMacInputSource }
+    }
+    var keepsWindowFloating = Preferences.keepsWindowFloating {
+        didSet { Preferences.keepsWindowFloating = keepsWindowFloating; onFloatingChange() }
+    }
+    var fillsFromClipboardWhenSessionAppears = Preferences.fillsFromClipboardWhenSessionAppears {
+        didSet { Preferences.fillsFromClipboardWhenSessionAppears = fillsFromClipboardWhenSessionAppears }
     }
     var toggleKey = Preferences.toggleKey {
         didSet { Preferences.toggleKey = toggleKey }
@@ -325,6 +333,12 @@ struct SettingsView: View {
                 Toggle(
                     String(localized: "Switch the Mac to an English keyboard while typing"),
                     isOn: $model.switchesMacInputSource)
+                Toggle(
+                    String(localized: "Keep the window above others when not docked"),
+                    isOn: $model.keepsWindowFloating)
+                Toggle(
+                    String(localized: "Fill an empty draft from the clipboard when the remote session appears"),
+                    isOn: $model.fillsFromClipboardWhenSessionAppears)
                 LabeledContent(String(localized: "Opacity")) {
                     Slider(value: $model.windowOpacity, in: 0.3...1)
                         .frame(width: 140)

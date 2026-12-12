@@ -19,6 +19,7 @@ and what it costs. The format is [MADR](https://adr.github.io/madr/).
 | [0012](0012-sign-releases-with-a-self-signed-certificate.md) | Sign releases with a self-signed certificate | Accepted |
 | [0013](0013-run-checks-through-the-harness-makefile.md) | Run checks through the harness Makefile | Accepted |
 | [0014](0014-calibrate-automatically-and-keep-the-calibration.md) | Calibrate automatically and keep the calibration | Accepted |
+| [0015](0015-dock-beside-the-remote-session-window.md) | Dock beside the remote session window | Accepted |
 
 ## Writing a new record
 

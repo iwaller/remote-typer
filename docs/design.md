@@ -142,11 +142,15 @@ Test 6 needs bash 4.2 or later (CentOS 7 has 4.2) or zsh, with a UTF-8 locale.
 
 ### 5.1 Features
 
-- A floating window. The top row has the target app, the remote input setting and
+- A floating window by default. The top row has the target app, the remote input setting and
   "Chinese to" (Bash or PowerShell, named after the window typed into), each with a label;
   below are the text, a preview of what will
   be typed, the status and the Send button. Everything else is in a Settings popover. The Chinese method is on the main window because it changes
   with the target: bash for the JumpServer terminal, PowerShell for Windows programs.
+  The dock control can pin the window to one edge of the remote **session** window so it
+  follows that window; see [ADR 0015](adr/0015-dock-beside-the-remote-session-window.md).
+  While docked it uses a normal window level next to the session; while undocked it
+  floats again unless that is turned off in Settings.
 - UU Remote is selected automatically; RemoteTyper brings it to the front to type.
 - Typing method and speed are configurable; the default is 10 characters a second.
   At 20, one space was dropped in Notepad++ while its autocomplete list opened.

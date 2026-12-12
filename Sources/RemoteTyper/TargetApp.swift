@@ -1,4 +1,5 @@
 import AppKit
+import ApplicationServices
 
 /// 接收按键的 App，一般是 UU 远程。
 enum TargetApp {
@@ -24,15 +25,35 @@ enum TargetApp {
         NSWorkspace.shared.frontmostApplication?.processIdentifier == pid
     }
 
-    /// 把 App 切到前台，最多等 1.5 秒。macOS 14 起激活是协作式的，本程序在前台时要先让出。
+    /// 把目标 App 切到前台。不移动、不点击鼠标。
+    @MainActor
     static func activate(_ pid: pid_t) async -> Bool {
         guard let app = NSRunningApplication(processIdentifier: pid) else { return false }
-        NSApp.yieldActivation(to: app)
-        app.activate()
-        for _ in 0..<30 {
-            if isFrontmost(pid) { return true }
+        for _ in 0..<40 {
+            if isFrontmost(pid), !NSApp.isActive { return true }
+            NSApp.yieldActivation(to: app)
+            app.unhide()
+            app.activate()
+            raiseAndFocus(pid)
             try? await Task.sleep(for: .milliseconds(50))
         }
-        return false
+        return isFrontmost(pid)
+    }
+
+    /// 把目标的主窗口提到前面并设为键窗口（本机侧），不点击远程画面。
+    private static func raiseAndFocus(_ pid: pid_t) {
+        let appElement = AXUIElementCreateApplication(pid)
+        AXUIElementSetAttributeValue(appElement, kAXFrontmostAttribute as CFString, kCFBooleanTrue)
+        var value: CFTypeRef?
+        let attribute = kAXMainWindowAttribute as CFString
+        var result = AXUIElementCopyAttributeValue(appElement, attribute, &value)
+        if result != .success || value == nil {
+            result = AXUIElementCopyAttributeValue(appElement, kAXFocusedWindowAttribute as CFString, &value)
+        }
+        guard result == .success, let value, CFGetTypeID(value) == AXUIElementGetTypeID() else { return }
+        let window = unsafeDowncast(value, to: AXUIElement.self)
+        AXUIElementPerformAction(window, kAXRaiseAction as CFString)
+        AXUIElementSetAttributeValue(window, kAXMainAttribute as CFString, kCFBooleanTrue)
+        AXUIElementSetAttributeValue(window, kAXFocusedAttribute as CFString, kCFBooleanTrue)
     }
 }
